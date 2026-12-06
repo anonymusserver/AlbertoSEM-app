@@ -1,0 +1,14 @@
+ALBERTO SEM TATTOO · APP ANDROID (APK)
+======================================
+
+Es la web de Alberto SEM Tattoo como aplicación para el móvil, con todo dentro
+(no necesita ningún servidor). Se actualiza sola: al abrirla mira en GitHub si
+hay una versión nueva y pregunta si se instala.
+
+INSTALAR EN EL MÓVIL
+   - Abre github.com/anonymusserver/AlbertoSEM-app/releases en el móvil
+     y toca AlbertoSEMTattoo.apk → permite instalar desde esa fuente → Instalar.
+
+ACTUALIZACIONES
+   - Cada vez que se sube un cambio, GitHub compila una versión nueva
+     (4-6 minutos) y la app avisa al abrirla: «Actualizar».

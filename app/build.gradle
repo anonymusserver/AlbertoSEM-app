@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+// GitHub pone el número de compilación y el nombre del repositorio.
+// Con eso la app sabe qué versión es y dónde buscar las actualizaciones.
+def numVersion = (System.getenv('NUM_VERSION') ?: '1') as int
+def repo = System.getenv('GITHUB_REPOSITORY') ?: ''
+
+android {
+    namespace 'com.albertosem.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.albertosem.app'
+        minSdk 29
+        targetSdk 34
+        versionCode numVersion
+        versionName "1.${numVersion}"
+        buildConfigField 'String', 'REPO', "\"${repo}\""
+    }
+
+    signingConfigs {
+        firma {
+            storeFile file('albertosem.jks')
+            storePassword 'AlbertoSEM2026app'
+            keyAlias 'albertosem'
+            keyPassword 'AlbertoSEM2026app'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.firma
+        }
+        debug {
+            signingConfig signingConfigs.firma
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
